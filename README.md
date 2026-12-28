@@ -9,14 +9,14 @@ A full-stack vacation rental web application inspired by Airbnb, built using Nod
 
 ## ✨ Key Features
 
-- **MVC Architecture:** Clean separation of concerns across `models/`, `views/`, `controllers/`, and `routes/`[cite: 9].
+- **MVC Architecture:** Clean separation of concerns across `models/`, `views/`, `controllers/`, and `routes/`.
 - **Property Listings (CRUD):** Create, browse, view details, edit, and delete rental listings with rich descriptions, pricing, and locations.
-- **Interactive Maps:** Displays listing locations visually on an interactive map (`public/js/map.js`)[cite: 9].
-- **Authentication & Authorization:** Secure user signup and login flows with custom middleware (`middleware.js`) to ensure only listing owners can edit/delete their listings and only authors can delete their reviews[cite: 9].
-- **Cloud Image Uploads:** Integrated cloud storage setup (`cloudConfig.js`) for handling and serving property images[cite: 9].
-- **Reviews & Star Ratings:** Authenticated users can post reviews with styled star ratings (`public/css/rating.css`)[cite: 9].
-- **Validation & Error Handling:** Dedicated schema validation (`schema.js`), async error wrapper (`utils/wrapAsync.js`), custom error class (`utils/ExpressError.js`), and flash notifications (`views/includes/flash.ejs`)[cite: 9].
-- **Database Seeding:** Included `init/` scripts (`data.js`, `index.js`) for populating sample listings quickly[cite: 9].
+- **Interactive Maps:** Displays listing locations visually on an interactive map (`public/js/map.js`).
+- **Authentication & Authorization:** Secure user signup and login flows with custom middleware (`middleware.js`) to ensure only listing owners can edit/delete their listings and only authors can delete their reviews.
+- **Cloud Image Uploads:** Integrated cloud storage setup (`cloudConfig.js`) for handling and serving property images.
+- **Reviews & Star Ratings:** Authenticated users can post reviews with styled star ratings (`public/css/rating.css`).
+- **Validation & Error Handling:** Dedicated schema validation (`schema.js`), async error wrapper (`utils/wrapAsync.js`), custom error class (`utils/ExpressError.js`), and flash notifications (`views/includes/flash.ejs`).
+- **Database Seeding:** Included `init/` scripts (`data.js`, `index.js`) for populating sample listings quickly.
 
 ---
 
@@ -25,7 +25,7 @@ A full-stack vacation rental web application inspired by Airbnb, built using Nod
 - **Frontend:** EJS (with Layouts & Partials), HTML5, CSS3, JavaScript
 - **Backend:** Node.js, Express.js
 - **Database:** MongoDB & Mongoose
-- **Media & Maps:** Cloud Storage (`cloudConfig.js`) & Interactive Map Integration (`map.js`)[cite: 9]
+- **Media & Maps:** Cloud Storage (`cloudConfig.js`) & Interactive Map Integration (`map.js`)
 
 ---
 
@@ -69,7 +69,7 @@ Wanderlust-main/
 ├── schema.js              # Request data validation schema
 ├── package.json
 └── .gitignore
-```[cite: 9]
+```
 
 ---
 
@@ -86,45 +86,46 @@ Wanderlust-main/
    ```bash
    git clone [https://github.com/karu345/Wanderlust.git](https://github.com/karu345/Wanderlust.git)
    cd Wanderlust
+   ```
 
-Install dependencies
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-Bash
-npm install
-Set up environment variables
-Create a .env file in the root directory and add your configuration variables (match the exact names used in your app.js and cloudConfig.js):
+3. **Set up environment variables**
+   Create a `.env` file in the root directory and add your configuration variables:
+   ```env
+   ATLASDB_URL=your_mongodb_connection_string
+   SECRET=your_session_secret
+   CLOUD_NAME=your_cloudinary_name
+   CLOUD_API_KEY=your_cloudinary_api_key
+   CLOUD_API_SECRET=your_cloudinary_api_secret
+   MAP_TOKEN=your_map_api_token
+   ```
 
-Code snippet
-ATLASDB_URL=your_mongodb_connection_string
-SECRET=your_session_secret
-CLOUD_NAME=your_cloudinary_name
-CLOUD_API_KEY=your_cloudinary_api_key
-CLOUD_API_SECRET=your_cloudinary_api_secret
-MAP_TOKEN=your_map_api_token
-Seed sample data (optional)
+4. **Seed sample data (optional)**
+   ```bash
+   node init/index.js
+   ```
 
-Bash
-node init/index.js
-```[cite: 9]
+5. **Run the server**
+   ```bash
+   node app.js
+   ```
+   Visit `http://localhost:8080` in your browser.
 
-Run the server
+---
 
-Bash
-node app.js
-```[cite: 9]
-Visit `http://localhost:8080` *(or your configured port)* in your browser.
+## 🔮 Future Enhancements
 
-🔮 Future Enhancements
-Date-range booking calendar and checkout flow
+- Date-range booking calendar and checkout flow
+- Category, price-range, and location search filters
+- User wishlist / saved stays
 
-Category, price-range, and location search filters
+---
 
-User wishlist / saved stays
+## 👩‍💻 Author
 
-👩‍💻 Author
-Karuna Singh
-
-GitHub: @karu345
-
-
-Whenever you want to do the same for **SwasthCare** or **AdaptiveAIInterview**, just drop their zips here!
+**Karuna Singh**  
+- GitHub: [@karu345](https://github.com/karu345)
