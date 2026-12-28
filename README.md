@@ -1,6 +1,6 @@
 # 🌍 Wanderlust
 
-A full-stack vacation rental web application inspired by Airbnb, built using Node.js, Express, MongoDB, and EJS. Features MVC architecture, user authentication, authorization middleware, cloud image uploads, interactive maps, and a review/rating system.
+A full-stack vacation rental web application inspired by Airbnb, built using Node.js, Express, MongoDB, and EJS. Features MVC architecture, user authentication, authorization middleware, cloud image uploads, interactive free maps via Leaflet.js & OpenStreetMap, and a review/rating system.
 
 > **Repository:** [github.com/karu345/Wanderlust](https://github.com/karu345/Wanderlust)  
 > **Live Demo:** _[Add your deployed link here]_
@@ -11,9 +11,9 @@ A full-stack vacation rental web application inspired by Airbnb, built using Nod
 
 - **MVC Architecture:** Clean separation of concerns across `models/`, `views/`, `controllers/`, and `routes/`.
 - **Property Listings (CRUD):** Create, browse, view details, edit, and delete rental listings with rich descriptions, pricing, and locations.
-- **Interactive Maps:** Displays listing locations visually on an interactive map (`public/js/map.js`).
+- **Interactive Maps (No API Key Required):** Displays listing locations visually using **Leaflet.js**, **OpenStreetMap** tiles, and free geocoding via the **Nominatim API** (`public/js/map.js`).
 - **Authentication & Authorization:** Secure user signup and login flows with custom middleware (`middleware.js`) to ensure only listing owners can edit/delete their listings and only authors can delete their reviews.
-- **Cloud Image Uploads:** Integrated cloud storage setup (`cloudConfig.js`) for handling and serving property images.
+- **Cloud Image Uploads:** Integrated Cloudinary storage setup (`cloudConfig.js`) for handling and serving property images.
 - **Reviews & Star Ratings:** Authenticated users can post reviews with styled star ratings (`public/css/rating.css`).
 - **Validation & Error Handling:** Dedicated schema validation (`schema.js`), async error wrapper (`utils/wrapAsync.js`), custom error class (`utils/ExpressError.js`), and flash notifications (`views/includes/flash.ejs`).
 - **Database Seeding:** Included `init/` scripts (`data.js`, `index.js`) for populating sample listings quickly.
@@ -22,17 +22,18 @@ A full-stack vacation rental web application inspired by Airbnb, built using Nod
 
 ## 🛠️ Tech Stack
 
-- **Frontend:** EJS (with Layouts & Partials), HTML5, CSS3, JavaScript
+- **Frontend:** EJS (with Layouts & Partials), HTML5, CSS3, Bootstrap 5, JavaScript
 - **Backend:** Node.js, Express.js
-- **Database:** MongoDB & Mongoose
-- **Media & Maps:** Cloud Storage (`cloudConfig.js`) & Interactive Map Integration (`map.js`)
+- **Database:** MongoDB Atlas & Mongoose
+- **Media:** Cloudinary (`cloudConfig.js`)
+- **Maps & Geocoding:** Leaflet.js, OpenStreetMap, Nominatim (`public/js/map.js`)
 
 ---
 
 ## 📁 Project Structure
 
 ```text
-Wanderlust-main/
+Wanderlust/
 ├── controllers/           # Business logic for listings, reviews, and users
 │   ├── listings.js
 │   ├── reviews.js
@@ -59,12 +60,12 @@ Wanderlust-main/
 │   └── wrapAsync.js
 ├── views/                 # EJS templates
 │   ├── includes/          # Reusable navbar, footer, and flash messages
-│   ├── layouts/           # Shared boilerplate layout
+│   ├── layouts/           # Shared boilerplate layout (includes Leaflet CDN)
 │   ├── listings/          # Index, show, new, and edit pages
 │   ├── users/             # Login and signup pages
 │   └── error.ejs
 ├── app.js                 # Main server entry point
-├── cloudConfig.js         # Cloud storage configuration
+├── cloudConfig.js         # Cloudinary storage configuration
 ├── middleware.js          # Auth & validation middleware
 ├── schema.js              # Request data validation schema
 ├── package.json
@@ -78,13 +79,13 @@ Wanderlust-main/
 ### Prerequisites
 - Node.js (v18+ recommended)
 - MongoDB (local or MongoDB Atlas)
-- Cloud storage & map API credentials
+- Cloudinary account credentials
 
 ### Local Setup
 
 1. **Clone the repository**
    ```bash
-   git clone [https://github.com/karu345/Wanderlust.git](https://github.com/karu345/Wanderlust.git)
+   git clone https://github.com/karu345/Wanderlust.git
    cd Wanderlust
    ```
 
@@ -101,8 +102,8 @@ Wanderlust-main/
    CLOUD_NAME=your_cloudinary_name
    CLOUD_API_KEY=your_cloudinary_api_key
    CLOUD_API_SECRET=your_cloudinary_api_secret
-   MAP_TOKEN=your_map_api_token
    ```
+   *(Maps run on Leaflet.js + OpenStreetMap + Nominatim, so no map API key or payment method is needed.)*
 
 4. **Seed sample data (optional)**
    ```bash
