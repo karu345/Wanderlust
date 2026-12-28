@@ -1,18 +1,41 @@
-mapboxgl.accessToken = mapToken;
-const map = new mapboxgl.Map({
-  container: "map", // container ID
-  style: "mapbox://style/mapbox/streets-v12", //shows styles
-  center: listing.geometry.coordinates, // starting position [lng, lat]. Note that lat must be set between -90 and 90
-  zoom: 9, // starting zoom
-});
+// Default fallback to the coordinates saved in MongoDB
+const [defaultLng, defaultLat] = listing.geometry.coordinates;
 
-const marker = new mapboxgl.Marker({color: '#FE424D'})
-  .setLngLat(listing.geometry.coordinates)
-  .setPopup(
-    new mapboxgl.Popup({offset: 25}) 
-    .setHTML(
-      `<h4>${listing.title}<h4>
-      <p>Exact Location provided after booking!<p>`
-    )
-  )
-  .addTo(map)
+const map = L.map("map").setView([defaultLat, defaultLng], 9);
+
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  attribution: "&copy; OpenStreetMap contributors",
+}).addTo(map);
+
+// Fetch real coordinates from the listing's location + country (free, no key)
+const query = encodeURIComponent(`${listing.location}, ${listing.country}`);
+fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${query}`)
+  .then((res) => res.json())
+  .then((data) => {
+    let lat = defaultLat;
+    let lng = defaultLng;
+
+    if (data && data.length > 0) {
+      lat = parseFloat(data[0].lat);
+      lng = parseFloat(data[0].lon);
+      map.setView([lat, lng], 9);
+    }
+
+    L.marker([lat, lng])
+      .addTo(map)
+      .bindPopup(
+        `<h4>${listing.title}</h4>
+        <p>Exact location provided after booking!</p>`
+      )
+      .openPopup();
+  })
+  .catch(() => {
+    // If the lookup fails, fall back to the DB coordinates
+    L.marker([defaultLat, defaultLng])
+      .addTo(map)
+      .bindPopup(
+        `<h4>${listing.title}</h4>
+        <p>Exact location provided after booking!</p>`
+      )
+      .openPopup();
+  });
