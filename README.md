@@ -3,7 +3,7 @@
 A full-stack vacation rental web application inspired by Airbnb, built using Node.js, Express, MongoDB, and EJS. Features MVC architecture, user authentication, authorization middleware, cloud image uploads, interactive free maps via Leaflet.js & OpenStreetMap, and a review/rating system.
 
 > **Repository:** [github.com/karu345/Wanderlust](https://github.com/karu345/Wanderlust)  
-> **Live Demo:** _[Add your deployed link here]_
+> **Live Demo:** [major-project-wanderlust-owxg.onrender.com](https://major-project-wanderlust-owxg.onrender.com/listings)
 
 ---
 
@@ -85,7 +85,7 @@ Wanderlust/
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/karu345/Wanderlust.git
+   git clone [https://github.com/karu345/Wanderlust.git](https://github.com/karu345/Wanderlust.git)
    cd Wanderlust
    ```
 
@@ -97,7 +97,7 @@ Wanderlust/
 3. **Set up environment variables**
    Create a `.env` file in the root directory and add your configuration variables:
    ```env
-   ATLASDB_URL=your_mongodb_connection_string
+   ATLAS_URL=your_mongodb_connection_string
    SECRET=your_session_secret
    CLOUD_NAME=your_cloudinary_name
    CLOUD_API_KEY=your_cloudinary_api_key
